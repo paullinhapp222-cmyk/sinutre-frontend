@@ -28,6 +28,30 @@ export function AddFoodModal({
 
   async function handleSave() {
     try {
+      if (!name.trim()) {
+  alert('O nome do alimento é obrigatório.');
+  return;
+}
+
+if (
+  Number(caloriesPer100g) < 0 ||
+  Number(carbsPer100g) < 0 ||
+  Number(proteinPer100g) < 0 ||
+  Number(fatPer100g) < 0
+) {
+  alert('Os valores não podem ser negativos.');
+  return;
+}
+
+if (
+  caloriesPer100g === '' ||
+  carbsPer100g === '' ||
+  proteinPer100g === '' ||
+  fatPer100g === ''
+) {
+  alert('Preencha todos os campos.');
+  return;
+}
       setLoading(true);
 
       await createFood({
@@ -51,9 +75,11 @@ export function AddFoodModal({
           modalId,
         ) as HTMLDialogElement
       )?.close();
-    } finally {
-      setLoading(false);
-    }
+   } catch (error) {
+  alert('Erro ao cadastrar o alimento.');
+} finally {
+  setLoading(false);
+}
   }
 
   return (

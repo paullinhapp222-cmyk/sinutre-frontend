@@ -2,6 +2,7 @@
 import { NAV_ITEMS } from '@/constants/navigation';
 import { SidebarBrand } from './SidebarBrand';
 import { SidebarItem } from './SidebarItem';
+import {useAuth} from '@/contexts/AuthContext';
 
 interface SidebarProps {
   drawerId: string;
@@ -10,7 +11,7 @@ interface SidebarProps {
 export function Sidebar({ drawerId }: SidebarProps) {
  // const [activeId, setActiveId] = useState<string>('home');
   const expanded = true;
-
+const {logout} = useAuth();
   return (
     <aside className="drawer-side z-50">
       <label
@@ -35,6 +36,14 @@ export function Sidebar({ drawerId }: SidebarProps) {
             />
           ))}
         </ul>
+      <div className="w-full p-4">
+        <button
+        className="btn btn-error w-full"
+        onClick={logout}
+        >
+          Sair
+        </button>
+      </div>
       </div>
     </aside>
   );

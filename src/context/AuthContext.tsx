@@ -12,6 +12,7 @@ interface AuthContextData {
   user: User | null;
   loading: boolean;
   refreshUser: () => Promise<void>;
+  logout: () => void;
 }
 
 const AuthContext =
@@ -31,6 +32,7 @@ export function AuthProvider({
     useState(true);
 
   async function refreshUser() {
+  
     try {
       const response = await api.get(
         '/auth/me',
@@ -41,8 +43,12 @@ export function AuthProvider({
       setUser(null);
     }
   }
-
-  useEffect(() => {
+  function logout() {
+          localStorage.removeItem('token');
+          setUser(null);
+          window.location.href = '/';
+  }
+          useEffect(() => {
     refreshUser().finally(() =>
       setLoading(false),
     );
@@ -54,6 +60,7 @@ export function AuthProvider({
         user,
         loading,
         refreshUser,
+       logout,
       }}
     >
       {children}

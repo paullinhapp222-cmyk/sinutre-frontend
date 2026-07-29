@@ -9,12 +9,12 @@
   --color-base-300: oklch(92% 0.01 240);
   --color-base-content: oklch(20% 0.02 240);
 
-  --color-primary: oklch(52% 0.17 155);
-  --color-primary-content: oklch(98% 0.01 155);
-  --color-secondary: oklch(60% 0.14 160);
-  --color-secondary-content: oklch(98% 0.01 160);
-  --color-accent: oklch(68% 0.16 145);
-  --color-accent-content: oklch(20% 0.03 145);
+  --color-primary: oklch(55% 0.20 250);
+  --color-primary-content: oklch(99% 0.01 250);
+  --color-secondary: oklch(72% 0.19 55);
+  --color-secondary-content: oklch(20% 0.03 55);
+  --color-accent: oklch(78% 0.16 85);
+  --color-accent-content: oklch(20% 0.03 85);
   --color-neutral: oklch(30% 0.04 150);
   --color-neutral-content: oklch(96% 0.01 150);
 

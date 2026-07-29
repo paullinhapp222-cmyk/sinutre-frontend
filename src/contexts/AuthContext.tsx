@@ -6,12 +6,14 @@ import {
 } from 'react';
 
 import { api } from '@/lib/api';
+import { clearToken } from '@/lib/api';
 import { User } from '@/types/user';
 
 interface AuthContextData {
   user: User | null;
   loading: boolean;
   refreshUser: () => Promise<void>;
+  logout: () => void;
 }
 
 const AuthContext =
@@ -32,15 +34,17 @@ export function AuthProvider({
 
   async function refreshUser() {
     try {
-      const response = await api.get(
-        '/auth/me',
-      );
-
+      const response = await api.get('/auth/me');
       setUser(response.data);
     } catch {
       setUser(null);
     }
   }
+function logout() {
+  clearToken();
+  setUser(null);
+  window.location.href = '/login';
+}
 
   useEffect(() => {
     refreshUser().finally(() =>
@@ -54,6 +58,7 @@ export function AuthProvider({
         user,
         loading,
         refreshUser,
+        logout,
       }}
     >
       {children}

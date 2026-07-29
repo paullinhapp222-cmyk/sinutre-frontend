@@ -7,7 +7,7 @@ import { MealFab } from '@/components/meals/MealFab';
 import { MealsList } from '@/components/meals/MealsList';
 import { MealsTable } from '@/components/meals/MealsTable';
 import { AddMealModal } from '@/components/modal/AddMealModal';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/contexts/AuthContext';
 import { Meal } from '@/types/mealSummary';
 import { api } from '@/lib/api';
 
@@ -32,13 +32,12 @@ interface DashboardPageProps {
 
 export function DashboardPage({ drawerId }: DashboardPageProps) {
   const { user } = useAuth();
-  if (!user){
-    return <></>
-  }
+  
   const modal = useMealModal();
 
   const [meals, setMeals] = useState<Meal[]>([]);
   const [loading, setLoading] = useState(true);
+  const [caloriesGoal, setCaloriesGoal] = useState(1000);
 
   async function loadMeals() {
     try {
@@ -48,9 +47,29 @@ export function DashboardPage({ drawerId }: DashboardPageProps) {
       setLoading(false);
     }
   }
+async function loadHealthData() {
+  const response = await api.get('/health');
 
+  if (response.data.healthData) {
+    setCaloriesGoal(
+      response.data.healthData.targetDietDaily,
+    );
+  }
+}
   useEffect(() => {
     loadMeals();
+    loadHealthData();
+    async function loadHealthData() {
+  const response = await api.get('/health');
+
+  console.log('HEALTH:', response.data);
+
+  if (response.data.healthData) {
+    setCaloriesGoal(
+      response.data.healthData.targetDietDaily,
+    );
+  }
+}
   }, []);
 
   const mealsSummary = useMemo(() => {
@@ -86,8 +105,10 @@ export function DashboardPage({ drawerId }: DashboardPageProps) {
 
   const macroSummary = useMemo(() => {
     const today = new Date();
+
     return meals.filter((meal) => {
       const date = new Date(meal.eatTime);
+      
       return (
         date.getDay() === today.getDay() &&
         date.getMonth() === today.getMonth() &&
@@ -108,11 +129,14 @@ export function DashboardPage({ drawerId }: DashboardPageProps) {
         fats: 0,
         calories: 0,
 
-        caloriesGoal: 1000, //ainda não veio do banco de dados
+        caloriesGoal,
       },
     );
-  }, [meals]);
+  }, [meals, caloriesGoal]);
 
+if (!user) {
+  return <></>;
+}
 
   if (loading) {
     return (

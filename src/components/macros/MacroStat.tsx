@@ -49,6 +49,15 @@ export function MacroStat({
         )}
       </div>
       <div className={titleClass}>{label}</div>
+
+     {goal !== undefined && (
+  <div className={descClass}>
+    {value > goal
+      ? '⚠️ Meta calórica ultrapassada'
+      : '✅ Dentro da meta diária'}
+  </div>
+)}
+      
       {hint && <div className={descClass}>{hint}</div>}
     </div>
   );

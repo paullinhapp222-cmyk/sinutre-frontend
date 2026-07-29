@@ -35,7 +35,7 @@ export function AddMealModal({
   const [meal, setMeal] = useState<MealState>({
     description: '',
     type: category.id,
-    eatTime: '',
+    eatTime: new Date().toISOString(),
   });
 
   const [items, setItems] = useState<FoodItem[]>([]);
@@ -60,6 +60,8 @@ export function AddMealModal({
   }
 
   async function handleSaveMeal() {
+    console.log('ANTES DE ENVIAR:', meal);
+
     await createMeal({
       ...meal,
       items: items.map((item) => ({
@@ -112,7 +114,7 @@ export function AddMealModal({
         <MealItemsTable items={items} onRemove={handleRemoveItem} />
 
         <div className="modal-action">
-          <button type="button" className="btn btn-ghost" onClick={onClose}>
+          <button type="button" className="btn bg-orange-100 hover:bg-orange-200 text-orange-700 border-orange-300" onClick={onClose}>
             Cancelar
           </button>
           <button type="button" className="btn btn-primary" onClick={handleSaveMeal}>

@@ -3,8 +3,12 @@ import { Plus } from '@phosphor-icons/react';
 
 import { SimpleHeader } from '@/components/layout/SimpleHeader';
 import { AddFoodModal } from '@/components/modal/AddFoodModal';
+import { EditFoodModal } from '@/components/modal/EditFoodModal';
 
-import { getFoods } from '@/services/foodService';
+import { 
+  getFoods,
+deleteFood,
+} from '@/services/foodService';
 import type { Food } from '@/types/food';
 
 const MODAL_ID = 'create-food-modal';
@@ -12,6 +16,7 @@ const MODAL_ID = 'create-food-modal';
 export function DietFoodPage() {
   const [foods, setFoods] = useState<Food[]>([]);
   const [loading, setLoading] = useState(true);
+  const [editingFood, setEditingFood] = useState<Food | null>(null);
 
   async function loadFoods() {
     try {
@@ -21,7 +26,12 @@ export function DietFoodPage() {
       setLoading(false);
     }
   }
-
+async function handleDelete(id: number) {
+  await deleteFood(id);
+  await loadFoods();
+} {
+  
+}
   useEffect(() => {
     loadFoods();
   }, []);
@@ -46,7 +56,29 @@ export function DietFoodPage() {
                 <h2 className="card-title">
                   {food.name}
                 </h2>
+<div className="card-actions justify-end mt-2">
+  <button
+  className="btn btn-sm btn-warning"
+  onClick={() => { 
+    setEditingFood(food);
 
+    (
+      document.getElementById(
+        'edit-food-modal',
+      ) as HTMLDialogElement
+    )?.showModal();
+  }}
+>
+  Editar
+</button>
+
+<button
+className="btn btn-sm btn-error"
+onClick={() => handleDelete(food.id)}
+>
+  Deletar
+</button>
+</div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
                   <span>
                     🔥 {food.caloriesPer100g} kcal
@@ -87,6 +119,17 @@ export function DietFoodPage() {
         modalId={MODAL_ID}
         onCreated={loadFoods}
       />
+
+      {editingFood && (
+        <EditFoodModal
+        modalId="edit-food-modal"
+          food={editingFood}
+          onUpdated={() => {
+            setEditingFood(null);
+            loadFoods();
+          }}
+        />
+      )}
     </div>
   );
 }

@@ -56,10 +56,15 @@ export function MealMetadataForm( {meal, setMeal} : MealMetadataProp) {
           id="meal-datetime"
           type="datetime-local"
           className="input input-bordered w-full"
+          value={
+            meal.eatTime
+            ? meal.eatTime.slice(0, 16)
+            : ''
+          }
           onChange={(e) =>
                 setMeal({
                   ...meal,
-                  eatTime: e.target.value,
+                  eatTime: new Date(e.target.value).toISOString(),
                 })
               }
         />

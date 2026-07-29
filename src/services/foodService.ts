@@ -16,7 +16,21 @@ export async function createFood(
 
   return response.data;
 }
+export async function updateFood(
+  id: number,
+  food: Omit<Food, 'id'>,
+) {
+  const response = await api.put(
+    `/foods/${id}`,
+    food,
+  );
 
+  return response.data;
+}
+
+export async function deleteFood(id: number) {
+  await api.delete(`/foods/${id}`);
+}
 export async function searchFoods(
   search: string,
 ) {
