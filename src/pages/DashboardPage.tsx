@@ -47,18 +47,10 @@ export function DashboardPage({ drawerId }: DashboardPageProps) {
       setLoading(false);
     }
   }
-async function loadHealthData() {
-  const response = await api.get('/health');
 
-  if (response.data.healthData) {
-    setCaloriesGoal(
-      response.data.healthData.targetDietDaily,
-    );
-  }
-}
   useEffect(() => {
     loadMeals();
-    loadHealthData();
+    
     async function loadHealthData() {
   const response = await api.get('/health');
 
@@ -70,6 +62,7 @@ async function loadHealthData() {
     );
   }
 }
+loadHealthData();
   }, []);
 
   const mealsSummary = useMemo(() => {
